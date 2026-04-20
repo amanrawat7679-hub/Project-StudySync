@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> 
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;400;500;600;700&display=swap');
+        :root{
+            --primary-color:#6366f1;
+            --accent-color:#3f83f8;
+            --text-color:#333333;
+            --link-color:#2563eb;
+            --background-color:#ffffff;
+            --gray: #808080;
+            --dark-gray: #555;
+            --light-gray: #f0f0f0;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+        }
+        body{
+            height: 100vh;
+            padding: 0.1rem;
+            background-color: var(--background-color);
+            text-align: center;
+        }
+        /* .header{
+            border: 1px solid black;
+        } */
+        .headercontent{
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        .logo{
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+            gap: 0.1rem;
+        }
+        .logoicon{
+            height: 3.875rem;
+            width: 4rem;
+        }
+        .logotext{
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .nav{
+            display: none;
+            gap: 1.5rem;
+        }
+        @media screen and (min-width:768px){
+            .nav{
+                display: flex;
+            }
+        }
+        .navlink{
+            color: #718096;
+            font-size: 1.125rem;
+            font-weight: 600;
+            transform: color 0.1s;
+        }
+        .navlink:hover{
+            color: var(--link-color); 
+        }
+        .contactbutton{
+            display: none;
+            border: none;
+            border-radius: 0.375rem;
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            transform: all 0.1s;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        @media screen and (min-width:768px){
+            .contactbutton{
+                display: block;
+            }
+        }
+        .contactbutton:hover{
+            background-color: #5254f8;
+        }
+        .menubutton{
+            display: none;
+            border: none;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            background-color: var(--background-color);
+            font-weight: 600;
+            padding: 0.5rem 0.9rem;
+        }
+        @media screen and (max-width:768px){
+            .menubutton{
+                display: block;
+            }
+        }
+        .menuicon{
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+        /* .content{
+            display: flex;
+            flex-direction: column;
+        } */
+        .mainsection{
+            max-width: 1280px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 0.6rem;
+            align-items: center;
+            margin: 0 auto;
+        }
+        /* .contentleft{
+            text-align: center;
+            animation: slideFormLeft 1s ease forwards;
+            opacity: 0;
+        }
+        @keyframes slideFromLeft{
+            0%{
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            100%{
+                opacity: 1;
+                transform: translateX(0);
+            }
+        } */
+        .sectionlabel{
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .sectiontitle{
+            font-size: 2.3rem;
+            padding: 1.1rem;
+            color: var(--text-color);
+        }
+        .sectiondiscription{
+            columns: var(--gray);
+            font-size: 1.13rem;
+        }
+        .buttongroup{
+            display: flex;
+            gap: 2rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .startbutton{
+            border: none;
+            border-radius: 0.375rem;
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            transform: all 0.1s;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .tourbutton{
+            /* margin-top: 2rem; */
+            border: none;
+            border-radius: 0.375rem;
+            background-color: var(--dark-gray);
+            color: var(--background-color);
+            transform: all 0.1s;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .startbutton:hover{
+            background-color: #5254f8;
+        }
+        .tourbutton:hover{
+          background-color: var(--gray);  
+        }
+        .contentright{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .imagecontainer{
+            border: none;
+            border-radius: 1.225rem;
+            overflow: hidden;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            height: 50vh;
+        }
+        .sectionimage{
+            height: 100%;
+            width: 100%;
+        }
+        @media screen and (min-width: 768px){
+            .mainsection{
+                flex-direction: row;
+            }
+            .contentleft{
+                max-width: 50%;
+                text-align: left;
+            }
+            .sectiontitle{
+                padding-left: 0;
+            }
+            .buttongroup{
+                justify-content: start;
+                padding-left: 0;
+            }
+            .sectionlabel{
+                font-size: 1.25rem;
+            }
+            .sectiontitle{
+                font-size: 4rem;
+            }
+            .imagecontainer{
+                height: 50vh;
+            }
+            .sectiondiscription{
+                font-size: 1.13rem;
+                color: var(--gray);
+                width: 80%;
+            }
+        }
+        .companycontainer{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            animation: slideFormLeft 1s ease forwards;
+        }
+        .companygrid{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 3.6rem;
+            padding: 1rem;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 0.625rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            padding: 1.8rem 2.5rem;
+        }
+        .companylogo{
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .svgimage{
+            height: 1.56rem;
+        }
+        .logotxt{
+            font-size: 1rem;
+        }
+        @media screen and (min-width:640px){
+            .companygrid{
+                grid-template-columns: repeat(4,1fr);
+            }
+            .companytitle{
+                font-size: 2.3rem;
+                font-weight: bold;
+            }
+        }
+        .featurecontainer{
+            background-color: var(--light-gray);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        .featurecontent{
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .maininfo{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .maintitle{
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+        .maindescription{
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        .featuregrid{
+            display: grid;
+            grid-gap: 1rem;
+            grid-template-columns: repeat(2,1fr);
+            margin-top: 1.3rem;
+        }
+        .featurecard{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #6d7890;
+            padding: 1.6rem;
+            border-radius: 1rem;
+            gap: 1rem;
+        }
+        .featureinfo{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .iconcontainer{
+            background-color: var(--background-color);
+            height: 3rem;
+            width: 3rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .featuresvg{
+            width: 2rem;
+            height: 2rem;
+        }
+        .featuretitle{
+            color: var(--background-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .featuredescription{
+            color: var(--background-color);
+        }
+        .featurecard:nth-child(1){
+            background-color: #4a90e2;
+        }
+        .featurecard:nth-child(2){
+            background-color: #ff6289;
+        }
+        .featurecard:nth-child(3){
+            background-color: #fcbf58;
+        }
+        .featurecard:nth-child(4){
+            background-color: #44bfc3;
+        }
+        .featurecard:nth-child(5){
+            background-color: #77b05d;
+        }
+        .featurecard:nth-child(6){
+            background-color: #7d78b1;
+        }
+        @media screen and (max-width:768px){
+            .featuregrid{
+                grid-template-columns: repeat(1,1fr);
+            }
+        }
+        .testimonialcontainer{
+            background: var(--background-color);
+            padding:  2rem;
+            margin: 0 auto;
+            max-width: 1280px;
+        }
+        .testimonialcontent{
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            gap: 2rem;
+        }
+        .testimonialtitle{
+            font-size: 1.875rem;
+            font-weight: bold;
+        }
+        .testimonialgrid{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+            grid-gap: 2rem;
+        }
+        .testimonialcard{
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgb(171, 163, 163);
+            border-radius: 1rem; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1.2rem;
+            gap: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .testimonialcard:hover{
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 1px solid blue;
+        }
+        .testimonialavatar img{
+            height: 6.5rem;
+            width: 6.5rem;
+            border-radius: 50%;
+        }
+        .testimonialtext{
+            color: #555;
+            font-size: 0.875rem;
+        }
+        .testimonialname{
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        .testimonialdescription{
+            font-size: 0.875rem;
+            color: #777;
+        }
+        .newslettercontainer{
+            background-color: var(--background-color);
+            max-width: 1280px;
+            height: 40vh;
+            margin: 0 auto;
+        }
+        .newslettercontent{
+            display: flex;
+            flex-direction: row;
+            background-color: var(--light-gray);
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .newsleft{
+            width: 50%;
+            height: 100%;
+            position: relative;
+            display: none;
+        }
+        .newsleft img{
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .newsright{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0.5rem;
+            justify-content: center;
+            align-items: flex-start;
+            width: 98%;
+        }
+        @media  screen and (min-width:640px) {
+            .newsleft{
+                display: block;
+                width: 50%;
+            }
+            .newsright{
+                width: 50%  ;
+            }
+            .newslettercontainer{
+            padding: 2rem;
+            }
+        }
+        .newsinfo{
+            padding: 0 3rem;
+        }
+        .newstitle{
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .newsdecs{
+            text-align: left;
+            color: #777;
+            font-size: 1.16rem;
+        }
+        .newsform{
+            padding: 0 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            gap: 0.6rem;
+        }
+        .newsemail{
+            background-color: var(--background-color);
+            /* width: 100%; */
+            color: #333;
+            outline: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+        }
+        .newsemail:focus{
+            border-color: #2563eb;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }.newssendbutton{
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            border: none;
+            border-radius: 0.25rem;
+            padding: 0.5rem 1rem;
+        }
+        .newssendbutton:hover{
+            background-color: var(--link-color);
+        }
+        .privacypolicy{
+            padding: 0 3rem;
+            font-size: 0.73rem;
+        }
+        .newslink{
+            text-decoration: underline;
+            color: #2563eb;
+        }
+        @media screen and (min-width:640px){
+            .newstitle{
+                font-size: 2.5rem;
+            }
+        }
+        .footercontainer{
+            background-color: var(--background-color);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            max-width: 1280px;
+        }
+        .footer{
+            max-width: 1280px;
+            padding: 1.2rem 2.4rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+        }
+        .footertop{
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+        .complogo{
+            margin-left: -1rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .logolink{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* gap: 0rem; */
+            font-size: 1.28rem;
+            font-weight: bold;
+            color: black;
+        }
+        .logosvg{
+            width: 3.5rem;
+            height: 2.5rem;
+        }
+        .social{
+            display: flex;
+            gap: 0.8rem;
+        }
+        .socialicon{
+            width: 1.5rem;
+            height: 1.5rem;
+            padding: 0.2rem;
+        }
+        .fillertext{
+            font-size: 1rem;
+            columns: #777;
+        }
+        .footergrid{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            width: 58%;
+            grid-gap: 5.67rem;
+            /* padding-top: 2rem; */
+            padding: 0.25rem 7rem;
+        }
+        .footergridheading{
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 1.65rem;
+        }
+        ul{
+            list-style-type: none;
+        }
+        .footerlink{
+            color: #777;
+            font-size: 0.9rem;  
+        }
+        .footerlinkslist{
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .footercopyright{
+            color: var(--gray);
+            font-size: 0.75rem;
+            padding-bottom: 2rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        @media screen and (max-width:1080px){
+            .footer{
+                display: column;
+                align-items: center;
+            }
+            .footertop{
+                padding-left: 10rem;
+            }
+            .footergrid{
+                align-self: center;
+                justify-content: space-evenly;
+            }
+        }
+        @media screen and (max-width: 850px) {
+            .footertop{
+                padding-left: 1rem;
+            }
+            .footergrid{
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <header class="headercontent">
+            <a href="#logo" class="logo">
+                <img src="logo1.png" alt="logoimage" class="logoicon">
+                <span class="logotext">StudySync</span>
+            </a>
+            <nav class="nav">
+                <a href="#home" class="navlink">Home</a>
+                <a href="#feature" class="navlink">Feature</a>
+                <a href="#pricing" class="navlink">Pricing</a>
+                <a href="#blog" class="navlink">Blog</a>
+                <a href="#about" class="navlink">About</a>
+            </nav>
+            <a href="#contact" class="contactbutton">
+                Contact Us
+            </a>
+            <button type="button" class="menubutton">
+                <img src="hamburger.png" alt="menubutton" class="menuicon">
+            </button>
+        </header>
+    </div>
+    <div class="content">
+        <section class="mainsection">
+            <div class="contentleft">
+                <p class="sectionlabel">Very proud to introduce</p>
+                <h1 class="sectiontitle">Seamless Learing for Brighter Futures</h1>
+                <p class="sectiondiscription">
+                    Our innovative platform offers an efforless and seamless approach to 
+                    learing, empowering students of all ages to achieve brighter futures. Join 
+                    us on a transformative jounrney to simplify education and unlock your full 
+                    potenital</p>
+                <div class="buttongroup">
+                    <a href="#start" class="startbutton">Start Now</a>
+                    <a href="#tour" class="tourbutton">Take Tour</a>
+                </div>
+            </div>
+
+            <div class="contentright">
+                <div class="imagecontainer">
+                    <img src="webimage.jpg" alt="sectionimage" class="sectionimage">
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="companycontainer">
+        <h2 class="companytitle">Trusted by the best</h2>
+        <div class="companygrid">
+            
+            <div class="companylogo">
+                <img src="google.jpg" class="svgimage">
+                <span class="logotxt">Google</span>
+            </div>
+
+            <div class="companylogo">
+                <img src="microsoft.jpg" class="svgimage">
+                <span class="logotxt">Microsoft</span>
+            </div>
+
+            <div class="companylogo">
+                <img src="linkedIn.jpg" class="svgimage">
+                <span class="logotxt">Linkedin</span>
+            </div>
+
+            <div class="companylogo">
+                <img src="vectoredu.jpg" class="svgimage">
+                <span class="logotxt">VectorEdu</span>
+            </div>
+
+        </div>
+    </div>
+    <div class="featurecontainer">
+        <div class="featurecontent">
+            <div class="maininfo">
+                <h2 class="maintitle">
+                    Our competitive advantage
+                </h2>
+                <p class="maindescription">
+                    This is a section of simple filer text, aslo known as placeholder text. It shares 
+                    characteristics of real written text but in roman or otherwise generateed
+                </p>
+            </div>
+
+            <div class="featuregrid">
+                <!-- card 1 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="personal-learning.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Personal Learning
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+                <!-- card 2 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="affordability.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Affordability
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+                <!-- card 3 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="industry-partnership.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Industry Partnerships
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+                <!-- card 4 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="innovative-technology.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Innovative Technology
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+                <!-- card 5 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="responsive-support.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Responsive Support
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+                <!-- card 6 -->
+                 <div class="featurecard">
+                    <div class="iconcontainer">
+                        <img src="analytic-insight.jpg" class="featuresvg">
+                    </div>
+                    <div class="featureinfo">
+                        <div class="featuretitle">
+                            Analytics and Insights
+                        </div>
+                        <div class="featuredescription">
+                            Offer tailored learning experience through AI and machine learning to cater to individual 
+                            student needs.
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="testimonialcontainer">
+        <div class="testimonialcontent">
+            <h2 class="testimonialtitle">
+                What Others Say About Us
+            </h2>
+            <div class="testimonialgrid">
+                <!-- card 1 -->
+                <div class="testimonialcard">
+                    <div class="testimonialtext">
+                        "StudySync revolutioned my classroom! Engaging content and teacher resources make learning
+                        enjoyable. Highly recommended for educators"
+                    </div>
+                    <div class="testimonialavatar">
+                        <img src="avatar1.jpg">
+                    </div>
+                    <div class="testimonialdetails">
+                        <h3 class="testimonialname">
+                            Sarah Jhonson
+                        </h3>
+                        <p class="testimonialdescription">
+                            8th Grade English Teacher
+                        </p>
+                    </div>
+                </div> 
+                <!-- card 2 -->
+                <div class="testimonialcard">
+                    <div class="testimonialtext">
+                        "StudySync transformed our family's learning journey. Safe, interactive and progress tracking features are invalueable for parents"
+                    </div>
+                    <div class="testimonialavatar">
+                        <img src="avatar2.jpg">
+                    </div>
+                    <div class="testimonialdetails">
+                        <h3 class="testimonialname">
+                            Mark Davis
+                        </h3>
+                        <p class="testimonialdescription">
+                            parent
+                        </p>
+                    </div>
+                </div> 
+                <!-- card 3 -->
+                <div class="testimonialcard">
+                    <div class="testimonialtext">
+                        "StudySync, a true game-changer! Flexible content, tailored assessments, and excellent support. Integral to our school district's success."
+                    </div>
+                    <div class="testimonialavatar">
+                        <img src="avatar3.jpg">
+                    </div>
+                    <div class="testimonialdetails">
+                        <h3 class="testimonialname">
+                            Dr. James Carter
+                        </h3>
+                        <p class="testimonialdescription">
+                            School Administrator
+                        </p>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+    <div class="newslettercontainer">
+        <div class="newslettercontent">
+            <!-- left part -->
+            <div class="newsleft">
+                <img src="webimage3.jpg" alt="news-img" loading="lazy">
+            </div>
+            <!-- right part -->
+            <div class="newsright">
+
+                <div class="newsinfo">
+                    <h2 class="newstitle">
+                        Get the latest updates
+                    </h2>
+                    <p class="newsdecs">Sign up for newsletter</p>
+                </div>
+
+                <form class="newsform">
+                    <input class="newsemail" placeholder="Email">
+                    <button class="newssendbutton">
+                        Send
+                    </button>
+                </form>
+
+                <div class="privacypolicy">
+                    By signing up to our newsletter you agree to our
+                    <a class="newslink">
+                        Terms of Service
+                    </a>
+                    and
+                    <a class="newslink">
+                        Privicay policy
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footercontainer">
+        <footer class="footer">
+            <div class="footertop">
+                
+                <div class="complogo">
+                    <a class="logolink" href="#">
+                        <img src="logo1.png" class="logosvg" alt="">
+                        StudySync
+                    </a>
+                </div>
+                <p class="fillertext">Seamless Learning for Brighter Futures.</p>
+                <div class="social">
+                    <a class="sociallink">
+                        <img src="instagram.jpg"  class="socialicon">
+                    </a>
+                    <a class="sociallink">
+                        <img src="twitter.jpg"  class="socialicon">
+                    </a>
+                    <a class="sociallink">
+                        <img src="linkedin1.jpg"  class="socialicon">
+                    </a>
+                    <a class="sociallink">
+                        <img src="microsoft.jpg"  class="socialicon">
+                    </a>
+                </div>
+            </div>    
+
+            <div class="footergrid">
+                        <!-- column 1 -->
+                <div class="footergridcolumn">
+
+                    <div class="footergridheading">
+                        Products
+                    </div>
+                    <ul class="footerlinkslist">
+                        <li>
+                            <a href="#Overview" class="footerlink">Overview</a>
+                        </li>
+                        <li>
+                            <a href="#solutions" class="footerlink">Solutions</a>
+                        </li>
+                        <li>
+                            <a href="#Pricing" class="footerlink">Pricing</a>
+                        </li>
+                        <li>
+                            <a href="#Customers" class="footerlink">Customers</a>
+                        </li>
+                    </ul>
+                </div>
+                        <!-- column 2 -->
+                <div class="footergridcolumn">
+                            <div class="footergridheading">
+                                Company
+                            </div>
+                            <ul class="footerlinkslist">
+                                <li>
+                                    <a href="#About" class="footerlink">About</a>
+                                </li>
+                                <li>
+                                    <a href="#InvestorRelations" class="footerlink">Investor Relations</a>
+                                </li>
+                                <li>
+                                    <a href="#Jobs" class="footerlink">Jobs</a>
+                                </li>
+                                <li>
+                                    <a href="#Press" class="footerlink">Press</a>
+                                </li>
+                                <li>
+                                    <a href="#Blog" class="footerlink">Blog</a>
+                                </li>
+                            </ul>
+                </div>
+                        <!-- column 3 -->
+                <div class="footergridcolumn">
+                            <div class="footergridheading">
+                                Support
+                            </div>
+                            <ul class="footerlinkslist">
+                                <li>
+                                    <a href="#Contact" class="footerlink">Contact</a>
+                                </li>
+                                <li>
+                                    <a href="#Documentation" class="footerlink">Documentation</a>
+                                </li>
+                                <li>
+                                    <a href="#Chat" class="footerlink">Chat</a>
+                                </li>
+                                <li>
+                                    <a href="#FAQ" class="footerlink">FAQ</a>
+                                </li>
+                            </ul>
+                </div>
+                        <!-- column 4 -->
+                <div class="footergridcolumn">
+                            <div class="footergridheading">
+                                Legal
+                            </div>
+                            <ul class="footerlinkslist">
+                                <li>
+                                    <a href="#TermsofService" class="footerlink">Terms of ServiceS</a>
+                                </li>
+                                <li>
+                                    <a href="#privacypolicy" class="footerlink">Privacy Policy</a>
+                                </li>
+                                <li>
+                                    <a href="#CookieSettings" class="footerlink">Cookie Settings</a>
+                                </li>
+                            </ul>
+                </div>
+            </div>    
+        </footer>
+        <div class="footercopyright">
+            &copy 2021 -Present StudySync. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
